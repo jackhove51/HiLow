@@ -65,9 +65,3 @@ class Deck(Pile):
     def __init__(self, ranks: list[str] = RANKS, suits: list[str] = SUITS, name: str = "Deck"):
         cards = [Card(rank, suit) for suit in suits for rank in ranks]
         super().__init__(name, cards)
-
-if __name__ == "__main__":
-    deck = Deck()
-    print(len(deck))                    # 52
-    deck.shuffle(random.Random(42))
-    print([str(c) for c in deck.draw(3)], len(deck))   # 3 cards, 49
