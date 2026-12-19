@@ -3,6 +3,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 import random
 
+from engine.errors import NotEnoughCards, CardNotFound
+
 RANKS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "Jack", "Queen", "King", "Ace"]
 SUITS = ["Hearts", "Diamonds", "Clubs", "Spades"]
 
@@ -29,13 +31,15 @@ class Pile:
         self.cards.append(card)        
         
     def remove(self, card: Card):
+        if card not in self.cards:
+            raise CardNotFound(f"Card '{card}' not found in pile '{self.name}'")
         self.cards.remove(card)
         
     def draw(self, num: int = 1) -> list[Card]:
         if num < 0:
             raise ValueError(f"Can't draw a negative number of cards: {num}")
         if num > len(self.cards):
-            raise ValueError(f"Can't draw {num} cards from '{self.name}': only {len(self.cards)} left")
+            raise NotEnoughCards(f"Can't draw {num} cards from '{self.name}': only {len(self.cards)} left")
         return [self.cards.pop() for _ in range(num)]
 
     def peek(self, num: int = 1) -> list[Card]:
