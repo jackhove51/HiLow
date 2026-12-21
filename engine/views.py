@@ -81,11 +81,3 @@ def view_for(game: Game, seat: int) -> dict:
         "winner": s.winner,
         "legal": _legal_to_dict(game.legal_actions(seat)),
     }
-    
-if __name__ == "__main__":
-    import json
-    from engine.player import Player
-    game = Game([Player("a", "Ann", 0), Player("b", "Ben", 1),
-                 Player("c", "Cat", 2), Player("d", "Dan", 3)], seed=1)
-    game.start_hand()
-    print(json.dumps(view_for(game, 1), indent=2))
