@@ -7,6 +7,7 @@ from engine.errors import NotEnoughCards, CardNotFound
 
 RANKS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "Jack", "Queen", "King", "Ace"]
 SUITS = ["Hearts", "Diamonds", "Clubs", "Spades"]
+SHORT_RANK = {"Jack": "J", "Queen": "Q", "King": "K", "Ace": "A"}
 
 
 @dataclass(frozen=True)
@@ -16,7 +17,7 @@ class Card:
 
     @property
     def id(self) -> str:
-        return f"{self.rank.upper()}{self.suit[0].upper()}"
+        return f"{SHORT_RANK.get(self.rank, self.rank)}{self.suit[0]}"
         
     def __str__(self):
         return f"{self.rank} of {self.suit}"
