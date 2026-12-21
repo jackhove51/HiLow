@@ -3,6 +3,7 @@ from __future__ import annotations
 from enum import Enum
 import random
 
+from engine.actions import Action
 from engine.cards import Card, Pile, Deck
 from engine.player import Player, Team
 
@@ -30,7 +31,7 @@ class GameState:
         self.bids: dict[int, int | None] = {}
         self.discarded: set[int] = set()
         self.current_trick: list[tuple[int, Card]] = []
-        self.log: list[dict] = []
+        self.log: list[Action] = []
         self.high_bid: int | None = None
         self.bidder: int | None = None
         self.trump: str | None = None
@@ -38,6 +39,8 @@ class GameState:
         self.turn: int = 0
         self.hand_number: int = 0
         self.tricks_played: int = 0
+        self.hand_result: dict | None = None
+        self.last_trick: dict | None = None
         
     @property
     def current_player(self) -> Player:
